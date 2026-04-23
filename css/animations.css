@@ -1,0 +1,426 @@
+/* =========================================================
+   Malik Hassaan — animations.css
+   Rich per-section entrance + interactive animations
+   ========================================================= */
+
+/* ----------------------------------------------------------
+   CUSTOM CURSOR
+   ---------------------------------------------------------- */
+.cursor-dot {
+  position: fixed; top: 0; left: 0;
+  width: 6px; height: 6px;
+  background: var(--color-accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.05s;
+}
+.cursor-ring {
+  position: fixed; top: 0; left: 0;
+  width: 34px; height: 34px;
+  border: 1.5px solid var(--color-accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s;
+  opacity: 0.6;
+}
+.cursor-ring.hover {
+  width: 50px; height: 50px;
+  opacity: 0.4;
+}
+@media (hover: none) { .cursor-dot, .cursor-ring { display: none; } }
+
+/* ----------------------------------------------------------
+   HERO ANIMATIONS
+   ---------------------------------------------------------- */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(60px) skewY(2deg); }
+  to   { opacity: 1; transform: translateY(0) skewY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.anim-fade-down { opacity: 0; animation: fadeDown 0.8s cubic-bezier(0.16,1,0.3,1) forwards; animation-delay: 0.3s; }
+.anim-slide-up  { opacity: 0; animation: slideUp  0.9s cubic-bezier(0.16,1,0.3,1) forwards; animation-delay: 0.5s; }
+.anim-fade-up   { opacity: 0; animation: fadeUp   0.7s cubic-bezier(0.16,1,0.3,1) forwards; animation-delay: 0.6s; }
+
+/* Hero scroll cue */
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 32px; left: 5%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 2;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-midgray);
+}
+.scroll-line {
+  width: 48px; height: 1px;
+  background: var(--color-border);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-line::after {
+  content: '';
+  position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: var(--color-accent);
+  animation: scrollLineSweep 2s ease-in-out infinite;
+}
+@keyframes scrollLineSweep {
+  0%   { left: -100%; }
+  50%  { left: 0%; }
+  100% { left: 100%; }
+}
+
+/* ----------------------------------------------------------
+   NAV LOGO MARK
+   ---------------------------------------------------------- */
+.nav-logo-mark {
+  width: 36px; height: 36px;
+  background: var(--color-accent);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, border-radius 0.3s ease;
+}
+.nav-logo:hover .nav-logo-mark { border-radius: 50%; transform: rotate(10deg); }
+
+/* ----------------------------------------------------------
+   SECTION HEADING italic
+   ---------------------------------------------------------- */
+.section-heading em { font-style: italic; color: var(--color-accent); }
+.footer-cta-heading em { font-style: italic; color: var(--color-accent-light); }
+
+/* ----------------------------------------------------------
+   SKILLS — icon pop
+   ---------------------------------------------------------- */
+.skill-icon-wrap {
+  position: absolute;
+  top: 36px; right: 36px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.3s, transform 0.3s;
+}
+.skill-card:hover .skill-icon-wrap {
+  background: rgba(255,255,255,0.08);
+  transform: rotate(15deg) scale(1.1);
+}
+.skill-icon {
+  font-size: 20px;
+  color: var(--color-accent);
+  transition: color 0.3s;
+}
+.skill-card:hover .skill-icon { color: rgba(255,255,255,0.6); }
+
+/* Skill card entrance stagger */
+.skills-grid .skill-card.reveal {
+  transform: translateY(40px) scale(0.97);
+}
+.skills-grid .skill-card.revealed {
+  transform: translateY(0) scale(1);
+}
+
+/* ----------------------------------------------------------
+   ABOUT — stat shimmer on hover
+   ---------------------------------------------------------- */
+.about-stat {
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+.about-stat::before {
+  content: '';
+  position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.5s;
+}
+.about-stat:hover::before { left: 150%; }
+.about-stat:hover .about-stat-num { color: var(--color-accent); }
+
+/* ----------------------------------------------------------
+   TECH STACK SECTION
+   ---------------------------------------------------------- */
+.techstack { padding: 0; background: transparent; }
+.techstack-bg {
+  background: var(--color-nearblack);
+  padding: var(--section-pad);
+}
+
+.techstack-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+  margin-bottom: 70px;
+}
+.techstack-heading { color: white; }
+.techstack-intro {
+  font-size: 16px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.8;
+  align-self: end;
+  padding-top: 8px;
+}
+
+.tech-categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 70px;
+}
+
+.tech-category {
+  padding: 40px 36px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  transition: background 0.3s;
+}
+.tech-category:last-child { border-right: none; }
+.tech-category:hover { background: rgba(255,255,255,0.03); }
+
+.tech-cat-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-accent-light);
+  margin-bottom: 28px;
+}
+
+.tech-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.tech-icon-row { display: flex; flex-wrap: wrap; gap: 16px; }
+
+.tech-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: default;
+}
+.tech-item span {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.45);
+  text-align: center;
+  transition: color 0.3s;
+}
+.tech-item:hover span { color: rgba(255,255,255,0.85); }
+
+.tech-icon {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: -0.03em;
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+  color: white;
+}
+.tech-item:hover .tech-icon {
+  transform: translateY(-6px) scale(1.08);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+}
+
+/* Icon colors */
+.ti-figma   { background: linear-gradient(135deg, #1abcfe 0%, #a259ff 100%); }
+.ti-framer  { background: linear-gradient(135deg, #0055ff 0%, #00c9ff 100%); }
+.ti-ps      { background: linear-gradient(135deg, #001e36 0%, #31a8ff 100%); }
+.ti-ai      { background: linear-gradient(135deg, #330000 0%, #ff9a00 100%); }
+.ti-xd      { background: linear-gradient(135deg, #470137 0%, #ff61f6 100%); }
+.ti-html    { background: linear-gradient(135deg, #e44d26 0%, #f16529 100%); }
+.ti-css     { background: linear-gradient(135deg, #264de4 0%, #2965f1 100%); }
+.ti-js      { background: linear-gradient(135deg, #323330 0%, #f7df1e 100%); color: #323330; }
+.ti-react   { background: linear-gradient(135deg, #222 0%, #61dafb 100%); }
+.ti-node    { background: linear-gradient(135deg, #215732 0%, #68a063 100%); }
+.ti-wf      { background: linear-gradient(135deg, #146ef5 0%, #4792f8 100%); }
+.ti-wp      { background: linear-gradient(135deg, #21759b 0%, #464646 100%); }
+.ti-shopify { background: linear-gradient(135deg, #5c6ac4 0%, #96bf48 100%); }
+.ti-vercel  { background: linear-gradient(135deg, #111 0%, #444 100%); }
+.ti-git     { background: linear-gradient(135deg, #f14e32 0%, #f05033 100%); }
+
+/* Tech stack quote */
+.techstack-quote {
+  max-width: 700px;
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 2.2vw, 26px);
+  font-weight: 600;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  border-left: 3px solid var(--color-accent);
+  padding-left: 28px;
+  font-style: normal;
+}
+
+/* ----------------------------------------------------------
+   PORTFOLIO — rich card hover
+   ---------------------------------------------------------- */
+.portfolio-img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Project gradient backgrounds */
+.proj-1 { background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); }
+.proj-2 { background: linear-gradient(135deg, #1a0533 0%, #3d1354 50%, #6b2fa0 100%); }
+.proj-3 { background: linear-gradient(135deg, #003049 0%, #d62828 50%, #f77f00 100%); }
+.proj-4 { background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 40%, #2d2d2d 100%); }
+.proj-5 { background: linear-gradient(135deg, #004d40 0%, #00695c 50%, #004d40 100%); }
+.proj-6 { background: linear-gradient(135deg, #1c1c3a 0%, #2d2d6b 50%, #3d3d8c 100%); }
+
+.proj-label {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.proj-num {
+  font-family: var(--font-heading);
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 700;
+  color: rgba(255,255,255,0.15);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.proj-lines { display: flex; gap: 8px; }
+.proj-lines div {
+  height: 2px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+.proj-lines div:nth-child(1) { width: 40px; }
+.proj-lines div:nth-child(2) { width: 24px; }
+.proj-lines div:nth-child(3) { width: 16px; }
+
+.portfolio-item:hover .proj-lines div { background: rgba(255,255,255,0.6); }
+.portfolio-item:hover .proj-lines div:nth-child(1) { width: 60px; }
+.portfolio-item:hover .proj-lines div:nth-child(2) { width: 40px; }
+.portfolio-item:hover .proj-lines div:nth-child(3) { width: 28px; }
+
+/* Portfolio overlay info */
+.portfolio-item-overlay {
+  position: absolute; inset: 0;
+  background: rgba(20,22,23,0);
+  transition: background 0.4s;
+  display: flex; align-items: flex-end;
+  padding: 28px;
+}
+.portfolio-item:hover .portfolio-item-overlay { background: rgba(10,10,20,0.75); }
+
+.portfolio-item-info {
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), opacity 0.4s;
+}
+.portfolio-item:hover .portfolio-item-info {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.portfolio-item-cat {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent-light);
+  display: block;
+  margin-bottom: 6px;
+}
+.portfolio-item-title {
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.portfolio-item-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s;
+}
+.portfolio-item:hover .portfolio-item-link { color: var(--color-accent-light); }
+
+/* ----------------------------------------------------------
+   CAREER — timeline dot pulse on active
+   ---------------------------------------------------------- */
+.timeline-item:first-child::before {
+  animation: dotPulse 2s ease-in-out infinite;
+}
+@keyframes dotPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(108,99,255,0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(108,99,255,0); }
+}
+
+/* ----------------------------------------------------------
+   TESTIMONIAL — card hover glow
+   ---------------------------------------------------------- */
+.testimonial-card:hover {
+  box-shadow: 0 0 0 1px var(--color-accent), 0 12px 40px rgba(108,99,255,0.12);
+}
+
+/* ----------------------------------------------------------
+   FOOTER em italic accent
+   ---------------------------------------------------------- */
+.footer-cta-heading { color: white; }
+
+/* ----------------------------------------------------------
+   SECTION ENTRANCE — enhanced reveal
+   ---------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.revealed { opacity: 1; transform: translateY(0); }
+
+/* ----------------------------------------------------------
+   RESPONSIVE
+   ---------------------------------------------------------- */
+@media (max-width: 900px) {
+  .techstack-head { grid-template-columns: 1fr; gap: 20px; }
+  .tech-categories { grid-template-columns: 1fr; }
+  .tech-category { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .tech-category:last-child { border-bottom: none; }
+}
+@media (max-width: 768px) {
+  .hero-scroll-cue { display: none; }
+}
